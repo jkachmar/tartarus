@@ -8,7 +8,7 @@
 {
   imports = [
     # my personal user declaration & associated home-manager config.
-    self.darwinModules.jkachmar
+    self.modules.darwin.jkachmar
   ];
 
   networking.hostName = "prometheus";

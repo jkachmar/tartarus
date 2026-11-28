@@ -22,18 +22,31 @@ useful.
   - [`chronos/`](./hosts/chronos): NixOS home server & NAS
   - [`moros/`](./hosts/moros): personal laptop (M2 MacBook Pro)
   - [`prometheus/`](./hosts/prometheus): work-issued laptop (M4 MacBook Pro)
-- [`modules/`](./modules): config & options modules laid out according to [RFC 0140](https://github.com/NixOS/rfcs/pull/140)
-  - each terminal directory contains one or more of the following files, which are automatically collected in flake outputs:
-    - `module.nix`: modules that are compatible with both NixOS & [`nix-darwin`]
-    - `darwin-module.nix`: [`nix-darwin`] system modules
-    - `nixos-module.nix`: NixOS system modules
-    - `home-module.nix`: [`home-manager`] modules
-    - `flake-module.nix`: [`flake-parts`] modules
+- [`modules/`](./modules): reusable building blocks, discovered from direct feature directories and exported as `self.modules.{nixos,darwin,home}.<feature>`
+- [`profiles/`](./profiles): reusable module compositions, exported as `self.profiles.{nixos,darwin,home}.<profile>`
+- [`flake/`](./flake): [`flake-parts`] modules imported from direct `*.nix` files in lexical order
 - [`overlays/`](./overlays): overlays that are exposed in this flake & applied to some of the package sets I use
-- [`users/`](./users): user configurations, typically exposing [`flake-parts`] modules containing variations on the following:
-  - `darwinModules.jkachmar`: [`nix-darwin`] configuration for my personal user profile
-  - `nixosModules.jkachmar`: NixOS system configuration for my personal user profile
-  - `homeModules.jkachmar`: [`home-manager`] configuration for my personal user profile
+- [`modules/jkachmar/`](./modules/jkachmar): personal user configuration
+
+#### modules
+
+Directories `modules/` and `profiles/` are automatically discovered by name,
+and configuration is automatically merged according to convention:
+- `system.nix` defines shared by NixOS & Darwin configurations
+- `nixos.nix` & `darwin.nix` defines configurations for their respective systems
+- `home.nix` defines configurations for `home-manager`
+
+Other files and nested directories are not discovered, and directories
+beginning with `_` are ignored.
+
+#### profiles
+
+Profiles are collections of modules and default configuration values, such that
+importing a profile automatically applies the configuration specified by that
+profile.
+
+For example: Chronos imports `self.profiles.nixos.server` and enables nginx
+separately.
 
 [`nix-darwin`]: https://www.github.com/nix-darwin/nix-darwin
 [`disko`]: https://www.github.com/nix-community/disko

@@ -4,7 +4,13 @@
   outputs =
     inputs@{ flake-parts, ... }:
     let
-      modules = import ./modules/top-level/all-modules.nix { inherit (inputs.nixpkgs) lib; };
+      discoverFeatures = import ./lib/discover-features.nix;
+      modules = discoverFeatures {
+        root = ./modules;
+      };
+      profiles = discoverFeatures {
+        root = ./profiles;
+      };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
@@ -12,14 +18,16 @@
         "x86_64-darwin"
         "x86_64-linux"
       ];
-      imports = modules.flake ++ [
-        ./users/jkachmar
+      imports = import ./lib/flake-modules.nix { root = ./flake; } ++ [
         ./hosts/chronos
         ./hosts/moros
         ./hosts/prometheus
       ];
 
       flake = {
+        # Reusable modules and compositions are discoverable exports. They are
+        # never imported into a system or home implicitly.
+        inherit modules profiles;
         # Expose the default nixpkgs config that's shared by all package sets.
         nixpkgs-config = {
           allowUnfree = true;
@@ -29,14 +37,6 @@
           lix = import ./overlays/lix.nix;
           stable = import ./overlays/stable.nix;
           unstable = import ./overlays/unstable.nix;
-        };
-        # implementation details meant for internal consumption.
-        internal = {
-          # re-expose non-flake modules so they can be imported from within
-          # the configuration.
-          modules = {
-            inherit (modules) darwin nixos home;
-          };
         };
       };
     };

@@ -11,7 +11,7 @@
   imports = [
     inputs.disko.nixosModules.default
     # my personal user declaration & associated home-manager config.
-    self.nixosModules.jkachmar
+    self.modules.nixos.jkachmar
     # machine-specific system config.
     ./networking.nix
     ./disks
@@ -19,10 +19,7 @@
     ./services
   ];
 
-  profiles.server = {
-    enable = true;
-    nginx.enable = true;
-  };
+  profiles.server.nginx.enable = true;
 
   # FIXME: Set up GPG agent forwarding.
   home-manager.users.jkachmar.profiles.vcs.signing.enable = false;
