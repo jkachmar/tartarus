@@ -12,9 +12,10 @@
   ];
 
   # disambiguate between two gpg identities associated with my git email.
-  home-manager.users.jkachmar = { config, ... }: {
+  home-manager.users.jkachmar = { config, pkgs, ... }: {
     sops = {
-      age.keyFile = "${config.xdg.configHome}/sops/age/moros.txt";
+      age.keyFile = "${config.xdg.configHome}/sops/age/sops-nix.txt";
+      age.plugins = [ pkgs.age-plugin-yubikey ];
       secrets = {
         "storagebox/jkachmar/admin/config" = { };
         "storagebox/jkachmar/backup/config" = { };
@@ -33,7 +34,7 @@
 
   nix.linux-builder = {
     enable = true;
-    maxJobs = 8;
+    maxJobs = 4;
     config = {
       virtualisation = {
         darwin-builder = {

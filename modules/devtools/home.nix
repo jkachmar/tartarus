@@ -23,6 +23,7 @@ in
     home.packages =
       with pkgs;
       [
+        age
         age-plugin-yubikey
         curl
         rsync
