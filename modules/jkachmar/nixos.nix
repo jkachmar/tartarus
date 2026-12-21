@@ -26,7 +26,9 @@ in
     hashedPassword = "$y$j9T$tKbi4gllRzzbgh2p1Wd6N/$Pc0Ae3q81nXmKV3GsFIIbC345Rmf4KZTDjrsw982Lj3";
     openssh.authorizedKeys.keys = [
       # yubikey
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKZJVgzxzU87/KHzc8u+RZot1/CHyW85zSC5jdlbDDUx openpgp:0xAAF3634A"
+      "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAINdZh6a9J0gVx6I0PF/Xny48d9o1ooKMbgEi+SAwuiHHAAAACXNzaDptb3Jvcw== jkachmar@moros"
+      # yubikey-agent
+      "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBIUq80zxm5qVqNG7O/PYjkYzSkUYoQiCB+vwyh/RP+lRNIY8mbOVK05BeoAGpO5fYj1DY30Pqb2hzu4mn7KQ6J/Ia9OEbl2MTPjqjXoFcZ9LbuBi8YBNxEIfmFQWUyuWsQ=="
     ];
   };
   users.groups.${username}.gid = 1000;

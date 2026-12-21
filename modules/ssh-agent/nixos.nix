@@ -15,7 +15,10 @@ in
     programs.ssh.startAgent = true;
     security.sudo.enable = true;
     security.pam = {
-      sshAgentAuth.enable = true;
+      rssh = {
+        enable = true;
+        settings.auth_key_file = "/etc/ssh/authorized_keys.d/$ruser";
+      };
       services.sudo.rssh = true;
     };
   };
